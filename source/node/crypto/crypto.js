@@ -133,5 +133,3 @@ export async function decjson(json, customSecret = activeSecret) {
   const parsed = typeof json === 'string' ? JSON.parse(json) : json;
   return transformJsonValue(parsed, normalizeSecret(customSecret), 'decrypt');
 }
-
-export { DEFAULT_SECRET };
