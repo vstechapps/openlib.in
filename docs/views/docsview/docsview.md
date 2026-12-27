@@ -1,6 +1,6 @@
 # OpenLib DocsView
 
-`docsview.js` exposes the browser global `window.DocsView` and creates a collapsible documentation view using Elevate theme classes.
+`docsview.js` exposes the browser global `DocsView` and creates a collapsible documentation view using Elevate theme classes.
 
 ## Load Library
 

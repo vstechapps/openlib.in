@@ -1,6 +1,6 @@
 # OpenLib Firebase Library
 
-`firebase.js` provides the browser global `window.Firebase` for Firebase Authentication, Firestore, and Analytics.
+`firebase.js` provides the browser global `Firebase` for Firebase Authentication, Firestore, and Analytics.
 
 ## Load Library
 
@@ -13,7 +13,7 @@
 Run the following in a JavaScript module after loading the library:
 
 ```js
-const initialized = await window.Firebase.init();
+const initialized = await Firebase.init();
 if (!initialized) {
   throw new Error("Firebase initialization failed");
 }
@@ -24,22 +24,22 @@ if (!initialized) {
 ### Authenticate with Google
 
 ```js
-const authUser = await window.Firebase.loginWithGoogle();
-const profile = window.Firebase.getUser();
+const authUser = await Firebase.loginWithGoogle();
+const profile = Firebase.getUser();
 
-await window.Firebase.logout();
+await Firebase.logout();
 ```
 
 ### Read a collection and get the next page
 
 ```js
-const firstPage = await window.Firebase.read("books", {
+const firstPage = await Firebase.read("books", {
   size: 20,
   search: { key: "category", value: "fiction" },
   sort: true
 });
 
-const nextPage = await window.Firebase.read("books", {
+const nextPage = await Firebase.read("books", {
   size: 20,
   search: { key: "category", value: "fiction" },
   sort: true,
@@ -50,14 +50,14 @@ const nextPage = await window.Firebase.read("books", {
 ### Read one document
 
 ```js
-const result = await window.Firebase.read("books", "book-id");
+const result = await Firebase.read("books", "book-id");
 const book = result.data[0] ?? null;
 ```
 
 ### Write a document
 
 ```js
-await window.Firebase.write("books", "book-id", {
+await Firebase.write("books", "book-id", {
   title: "OpenLib"
 });
 ```
@@ -65,7 +65,7 @@ await window.Firebase.write("books", "book-id", {
 ### Log an Analytics event
 
 ```js
-window.Firebase.log("article_view", { article_id: "article-id" });
+Firebase.log("article_view", { article_id: "article-id" });
 ```
 
 ### Listen for user changes

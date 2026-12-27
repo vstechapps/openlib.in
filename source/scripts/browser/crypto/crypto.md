@@ -1,6 +1,6 @@
 # OpenLib Crypto Library
 
-`crypto.js` exposes its browser API as `window.Crypto`.
+`crypto.js` exposes its browser API as `Crypto`.
 
 ## Load Library
 
@@ -13,10 +13,10 @@
 Initialize the default secret once, then call the async encryption methods:
 
 ```js
-window.Crypto.init("custom-client-secret");
+Crypto.init("custom-client-secret");
 
-const encrypted = await window.Crypto.encrypt({ userId: "user-123" });
-const value = await window.Crypto.decrypt(encrypted);
+const encrypted = await Crypto.encrypt({ userId: "user-123" });
+const value = await Crypto.decrypt(encrypted);
 ```
 
 ## Examples
@@ -24,18 +24,18 @@ const value = await window.Crypto.decrypt(encrypted);
 ### Encrypt and decrypt structured JSON
 
 ```js
-const encryptedConfig = await window.Crypto.encjson({
+const encryptedConfig = await Crypto.encjson({
   name: "Ada",
   roles: ["reader"]
 });
 
-const config = await window.Crypto.decjson(encryptedConfig);
+const config = await Crypto.decjson(encryptedConfig);
 ```
 
 ### Override the default secret for one operation
 
 ```js
-const encrypted = await window.Crypto.encrypt(
+const encrypted = await Crypto.encrypt(
   { userId: "user-123" },
   "one-time-secret"
 );

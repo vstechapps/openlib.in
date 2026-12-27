@@ -1,6 +1,6 @@
 # OpenLib CardView
 
-`cardview.js` exposes the browser global `window.CardView` and renders cards with Elevate theme classes.
+`cardview.js` exposes the browser global `CardView` and renders cards with Elevate theme classes.
 
 ## Load Library
 
