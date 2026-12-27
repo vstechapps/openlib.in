@@ -257,7 +257,7 @@
 
       if (new URL(view.url).pathname.toLowerCase().endsWith(".md")) {
         const mdx = await loadMDX();
-        html = mdx.renderPreview(html);
+        html = mdx.renderPreview(html,"pdf","elevate");
       }
       if (currentRequest !== requestId) return;
 
