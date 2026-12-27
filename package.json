@@ -4,8 +4,8 @@
   "private": true,
   "scripts": {
     "start": "ng serve",
-    "build": "ng build && node scripts/move-files.js",
-    "deploy": "node scripts/deploy-test.js"
+    "build": "ng build && node build/move-files.js && node build/build-js.mjs",
+    "deploy": "node build/deploy-test.js"
   },
   "dependencies": {
     "@angular/common": "^21.0.0",
@@ -20,6 +20,7 @@
     "@angular/build": "^21.0.0",
     "@angular/cli": "^21.0.0",
     "@angular/compiler-cli": "^21.0.0",
+    "esbuild": "^0.28.1",
     "typescript": "~5.9.2"
   }
 }
