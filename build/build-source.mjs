@@ -7,24 +7,14 @@ const projectRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '
 
 const buildTargets = [
   {
-    source: path.join(projectRoot, 'source', 'scripts', 'browser'),
-    output: path.join(projectRoot, 'docs', 'scripts', 'browser'),
+    source: path.join(projectRoot, 'source', 'scripts'),
+    output: path.join(projectRoot, 'docs', 'scripts'),
     entryNames: '[name]/[name].min',
     extensions: ['.js', '.mjs', '.cjs'],
     platform: 'browser',
     format: 'esm',
     outExtension: { '.js': '.js' },
     external: ['https://*'],
-  },
-  {
-    source: path.join(projectRoot, 'source', 'views'),
-    output: path.join(projectRoot, 'docs', 'views'),
-    entryNames: '[name]/[name].min',
-    extensions: ['.js', '.mjs', '.cjs'],
-    platform: 'browser',
-    format: 'iife',
-    outExtension: { '.js': '.js' },
-    external: [],
   },
   {
     source: path.join(projectRoot, 'source', 'themes'),
@@ -39,8 +29,8 @@ const buildTargets = [
     banner: { css: '/* Elevate Theme | https://vstechapps.github.io/elevate */' },
   },
   {
-    source: path.join(projectRoot, 'source', 'scripts', 'node'),
-    output: path.join(projectRoot, 'docs', 'scripts', 'node'),
+    source: path.join(projectRoot, 'source', 'node'),
+    output: path.join(projectRoot, 'docs', 'node'),
     entryNames: '[name]/[name].min',
     extensions: ['.js', '.mjs', '.cjs'],
     platform: 'node',
