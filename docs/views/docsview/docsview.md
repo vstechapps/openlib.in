@@ -10,12 +10,12 @@
   DocsView.init("#docs");
   DocsView.load([
     { name: "Overview", url: "https://example.com/overview.html" },
-    { name: "Typography", url: "https://example.com/typography.html" }
+    { name: "Typography", url: "https://example.com/typography.md" }
   ]).catch(console.error);
 </script>
 ```
 
-`init(selector): DocsView` creates the collapsible sidenav and content area inside the selected element. `load(views): Promise<void>` creates one navigation item per view and loads the first view. Selecting another item fetches and displays its HTML in the content area.
+`init(selector): DocsView` creates the collapsible sidenav and content area inside the selected element. `load(views): Promise<void>` creates one navigation item per view and loads the first view. Selecting another item fetches and displays its content. URLs ending in `.html` are displayed as HTML; URLs ending in `.md` are rendered to HTML with `MDX.renderPreview`, loading the MDX bundle on demand when needed.
 
 ## TypeScript
 

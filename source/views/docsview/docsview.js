@@ -8,6 +8,8 @@
   let views = [];
   let requestId = 0;
   const pageCache = new Map();
+  const MDX_SCRIPT_URL = "https://openlib.in/scripts/browser/mdx/mdx.min.js";
+  let mdxPromise = null;
 
   function init(selector) {
     if (typeof selector !== "string" || !selector.trim()) {
@@ -25,16 +27,15 @@
 
     const root = document.createElement("div");
     root.className = "docs-view";
-    root.style.setProperty("--header-height", "0px");
     root.innerHTML = `
       <aside class="sidenav" aria-label="Documentation navigation">
         <button class="expand-btn" type="button" aria-label="Collapse navigation" aria-expanded="true">«</button>
         <nav class="menu side-nav" aria-label="Documentation pages"></nav>
       </aside>
       <main class="main-content">
-        <nav class="breadcrumb" aria-label="Breadcrumb">
-          <span class="docs-view-brand"></span>
-          <span class="breadcrumb-separator" aria-hidden="true">/</span>
+        <nav class="breadcrumb text-subtitle" aria-label="Breadcrumb">
+          <a href="https://openlib.in" class="docs-view-brand"></a>
+          <span class="breadcrumb-separator">/</span>
           <span aria-current="page"></span>
         </nav>
         <article class="docs-view-content" aria-live="polite" aria-busy="false"></article>
@@ -121,6 +122,31 @@
       }
     });
     breadcrumbPage.textContent = views[activeIndex].name;
+  }
+
+  function loadMDX() {
+    if (global.MDX && typeof global.MDX.renderPreview === "function") {
+      return Promise.resolve(global.MDX);
+    }
+    if (!mdxPromise) {
+      mdxPromise = new Promise((resolve, reject) => {
+        const script = document.createElement("script");
+        script.src = MDX_SCRIPT_URL;
+        script.async = true;
+        script.addEventListener("load", () => {
+          if (global.MDX && typeof global.MDX.renderPreview === "function") {
+            resolve(global.MDX);
+          } else {
+            reject(new Error("MDX loaded without exposing MDX.renderPreview."));
+          }
+        }, { once: true });
+        script.addEventListener("error", () => {
+          reject(new Error(`Failed to load ${MDX_SCRIPT_URL}`));
+        }, { once: true });
+        document.head.appendChild(script);
+      });
+    }
+    return mdxPromise;
   }
 
   function sanitizeMarkup(parsedDocument, baseUrl) {
@@ -226,6 +252,12 @@
       } else {
         responseUrl = html.responseUrl;
         html = html.html;
+      }
+      if (currentRequest !== requestId) return;
+
+      if (new URL(view.url).pathname.toLowerCase().endsWith(".md")) {
+        const mdx = await loadMDX();
+        html = mdx.renderPreview(html);
       }
       if (currentRequest !== requestId) return;
 
