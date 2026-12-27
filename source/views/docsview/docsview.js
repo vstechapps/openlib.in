@@ -263,7 +263,7 @@
 
       const parsedDocument = new DOMParser().parseFromString(html, "text/html");
       html = sanitizeMarkup(parsedDocument, responseUrl);
-      pageContent.innerHTML = "<div class=\"preview-frame\" class=\"preview-frame theme-elevate\">" + html + "</div>";
+      pageContent.innerHTML = "<div style=\"padding: 1.2rem;margin: 0.5rem;\">" + html + "</div>";
       await runPageScripts(responseUrl);
       if (currentRequest === requestId) {
         pageContent.setAttribute("aria-busy", "false");
