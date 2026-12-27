@@ -30,11 +30,13 @@ document.querySelector("#stop-speech").addEventListener("click", () => {
 
 ### Listen for recognized speech
 
-`SpeechInput` is posted to the current window when a final transcript is received:
+`SpeechEnd` is posted when audio capture ends. `SpeechInput` is posted when a final transcript is received; recognition may deliver it after `SpeechEnd`:
 
 ```js
 window.addEventListener("message", (event) => {
-  if (event.data?.type === "SpeechInput") {
+  if (event.data?.type === "SpeechEnd") {
+    console.log("Audio capture ended");
+  } else if (event.data?.type === "SpeechInput") {
     const text = event.data.data.text;
     console.log("Recognized speech:", text);
   }
@@ -61,13 +63,20 @@ document.querySelector("#stop-speech").addEventListener("click", Speech.stop);
 | `init` | `() => boolean` | Initialize native speech recognition. Returns `false` and logs an error if the API is unavailable or initialization fails. |
 | `start` | `() => void` | Start listening. Call from a user action where browser permission policies require it. Throws if not initialized or the native API rejects the operation. |
 | `stop` | `() => void` | Stop listening and allow the browser to return captured speech. Throws if not initialized or the native API rejects the operation. |
-| `SpeechInput` | `{ type: "SpeechInput", data: { text: string } }` | `window` message posted when a non-empty final transcript is recognized. |
+| `SpeechEnd` | `{ type: "SpeechEnd", timestamp: number }` | `window` message posted when the native `audioend` event fires and audio capture ends. |
+| `SpeechInput` | `{ type: "SpeechInput", timestamp: number, data: { text: string } }` | `window` message posted when a non-empty final transcript is recognized. |
 
 ## TypeScript Interfaces
 
 ```ts
+export interface SpeechEndMessage {
+  type: "SpeechEnd";
+  timestamp: number;
+}
+
 export interface SpeechInputMessage {
   type: "SpeechInput";
+  timestamp: number;
   data: {
     text: string;
   };

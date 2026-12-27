@@ -33,6 +33,13 @@
       recognition.onerror = (event) => {
         console.error("Speech recognition error:", event.error);
       };
+      recognition.addEventListener("audioend", () => {
+        console.log("Audio capturing ended");
+        global.postMessage(
+          { type: "SpeechEnd", timestamp: Date.now() },
+          global.location.origin
+        );
+      });
       return true;
     } catch (error) {
       recognition = null;
