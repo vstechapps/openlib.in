@@ -262,7 +262,8 @@
       if (currentRequest !== requestId) return;
 
       const parsedDocument = new DOMParser().parseFromString(html, "text/html");
-      pageContent.innerHTML = sanitizeMarkup(parsedDocument, responseUrl);
+      html = sanitizeMarkup(parsedDocument, responseUrl);
+      pageContent.innerHTML = "<div class=\"preview-frame\" class=\"preview-frame theme-elevate\">" + html + "</div>";
       await runPageScripts(responseUrl);
       if (currentRequest === requestId) {
         pageContent.setAttribute("aria-busy", "false");
