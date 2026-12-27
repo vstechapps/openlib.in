@@ -1,0 +1,10 @@
+{
+  "target": "mdx.min.js",
+  "files": [
+    "src/marked.min.js",
+    "src/purify.min.js",
+    "src/html2canvas.min.js",
+    "src/export.js",
+    "mdx.js"
+  ]
+}
