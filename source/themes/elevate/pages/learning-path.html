@@ -1,0 +1,65 @@
+<p class="text-lead">
+  Learning path components visualize user progression, completed milestones,
+  current checkpoints, and upcoming objectives.
+</p>
+
+<article>
+  <div class="card">
+    <div class="card-header">
+      <h3>Learning Path</h3>
+    </div>
+
+    <div class="card-body">
+      <div class="path-line">
+        <span class="path-node is-complete">1</span>
+        <span class="path-node is-complete">2</span>
+        <span class="path-node is-active">3</span>
+        <span class="path-node">4</span>
+        <span class="path-node">5</span>
+      </div>
+    </div>
+  </div>
+</article>
+
+<article>
+  <div class="card">
+    <div class="card-header">
+      <h3>Learning Path Reference (AI Friendly)</h3>
+    </div>
+
+    <div class="card-body">
+      <table class="table">
+        <thead>
+          <tr>
+            <th>Class</th>
+            <th>Purpose</th>
+          </tr>
+        </thead>
+
+        <tbody>
+
+          <tr>
+            <td><code>.path-line</code></td>
+            <td>Container that groups path nodes into a progression sequence</td>
+          </tr>
+
+          <tr>
+            <td><code>.path-node</code></td>
+            <td>Default path step representing an upcoming milestone</td>
+          </tr>
+
+          <tr>
+            <td><code>.path-node.is-active</code></td>
+            <td>Highlights the current learning checkpoint</td>
+          </tr>
+
+          <tr>
+            <td><code>.path-node.is-complete</code></td>
+            <td>Indicates a completed learning milestone</td>
+          </tr>
+
+        </tbody>
+      </table>
+    </div>
+  </div>
+</article>

@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>OpenLib</title>
+  <link rel="stylesheet" href="https://openlib.in/themes/elevate/elevate.min.css">
+  <link rel="stylesheet" href="https://openlib.in/themes/mdx/mdx.min.css">
+  <script src="https://openlib.in/scripts/docsview/docsview.min.js"></script>
+  <svg class="icon-definitions" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <symbol id="i-mark" viewBox="0 0 32 32"><path d="M5 8.5 16 3l11 5.5v15L16 29 5 23.5z"/><path d="m5 8.5 11 5.7 11-5.7M16 14.2V29"/><path d="m9.2 6.4 11.2 5.8v7.2l-8.3 4.2"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.9" cy="10.9" r="6.4"/><path d="m16 16 4.2 4.2"/></symbol>
+</svg>
+<style>
+  .icon-definitions{display:none}
+  .brand-mark { display: grid; margin-right:20px; width: 34px; height: 34px; place-items: center; color: white; background: linear-gradient(145deg, #3da9ff, #635eea); border-radius: 10px; box-shadow: 0 5px 18px rgb(54 139 246 / 24%); }
+  .brand-mark svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+</style>
+</head>
+<body>
+  <header class="header">
+    <div class="brand">
+      <span class="brand-mark"><svg><use href="#i-mark"></use></svg></span>
+      OpenLib <span style="color: var(--text-accent); margin-left: 0.25rem;">Elevate</span>
+    </div>
+  </header>
+  <div style="margin-top:var(--header-height)" id="docs"></div>
+</body>
+<script>
+  DocsView.init("#docs");
+    DocsView.load([
+      { name: "Overview", url: "https://openlib.in/themes/elevate/pages/overview.html" },
+      { name: "Typography", url: "https://openlib.in/themes/elevate/pages/typography.html" },
+      { name: "Navigation", url: "https://openlib.in/themes/elevate/pages/navigation.html" },
+      { name: "Buttons", url: "https://openlib.in/themes/elevate/pages/buttons.html" },
+      { name: "Cards", url: "https://openlib.in/themes/elevate/pages/cards.html" },
+      { name: "Forms", url: "https://openlib.in/themes/elevate/pages/forms.html" },
+      { name: "Badges", url: "https://openlib.in/themes/elevate/pages/badges.html" },
+      { name: "Learning Path", url: "https://openlib.in/themes/elevate/pages/learning-path.html" },
+      { name: "Progress Bar", url: "https://openlib.in/themes/elevate/pages/progress-bar.html" },
+      { name: "Leaderboard", url: "https://openlib.in/themes/elevate/pages/leaderboard.html" },
+      { name: "Mastery Ring", url: "https://openlib.in/themes/elevate/pages/mastery-ring.html" },
+      { name: "Gamification", url: "https://openlib.in/themes/elevate/pages/gamification.html" },
+      { name: "CryptoJS", url: "https://openlib.in/themes/elevate/pages/crypto-js.html" },
+      { name: "HTML Editor", url: "https://openlib.in/themes/elevate/pages/editor.html" },
+      { name: "Full Reference", url: "https://openlib.in/themes/elevate/pages/full-reference.html" }
+    ]).catch(console.error);
+</script>
+</html>

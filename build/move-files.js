@@ -1,35 +1,22 @@
 const fs = require('fs');
 const path = require('path');
 
-const distPath = path.join(__dirname, '../dist/openlib-in');
+const sourcePath = path.join(__dirname, '../src');
 const docsPath = path.join(__dirname, '../docs');
+const filesToCopy = ['index.html', 'CNAME'];
 
 try {
-    if (fs.existsSync(docsPath)) {
-        fs.rmSync(docsPath, { recursive: true, force: true });
-        console.log('Cleaned up existing docs folder.');
-    }
-
-    if (fs.existsSync(distPath)) {
-        // Ensure parent directory of docsPath exists if we were to move individual files, 
-        // but since we are renaming the directory, we just need to make sure the destination parent exists.
-        // The destination parent is the root, which exists.
-
-        fs.renameSync(distPath, docsPath);
-        console.log('Successfully moved build artifacts from dist/openlib-in/browser to docs.');
-
-        const indexPath = path.join(docsPath, 'index.html');
-        const notFoundPath = path.join(docsPath, '404.html');
-
-        if (fs.existsSync(indexPath)) {
-            fs.copyFileSync(indexPath, notFoundPath);
-            console.log('Successfully copied index.html to 404.html');
+    fs.mkdirSync(docsPath, { recursive: true });
+    for (const file of filesToCopy) {
+        const sourceFile = path.join(sourcePath, file);
+        const destinationFile = path.join(docsPath, file);
+        if (!fs.existsSync(sourceFile)) {
+            throw new Error(`Required source file not found: ${sourceFile}`);
         }
-    } else {
-        console.error('Build directory not found:', distPath);
-        process.exit(1);
+        fs.copyFileSync(sourceFile, destinationFile);
+        console.log(`Copied src/${file} to docs/${file}`);
     }
-} catch (err) {
-    console.error('Error moving files:', err);
-    process.exit(1);
+} catch (error) {
+    console.error('Failed to copy static site files:', error);
+    process.exitCode = 1;
 }
