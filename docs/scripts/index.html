@@ -1,6 +1,21 @@
-<link rel="stylesheet" href="https://openlib.in/themes/elevate/elevate.min.css">
-<div id="cards"></div>
-<script src="https://openlib.in/views/cardview/cardview.min.js"></script>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>OpenLib</title>
+  <link rel="stylesheet" href="https://openlib.in/themes/elevate/elevate.min.css">
+  <script src="https://openlib.in/views/cardview/cardview.min.js"></script>
+</head>
+
+<body>
+  <header class="header">
+    <div class="brand">
+      OpenLib <span style="color: var(--text-accent); margin-left: 0.25rem;">Scripts</span>
+    </div>
+  </header>
+  <div id="cards"></div>
+</body>
 <script>
   CardView.init("#cards");
   CardView.load([
@@ -14,3 +29,4 @@
     }
   ]);
 </script>
+</html>
