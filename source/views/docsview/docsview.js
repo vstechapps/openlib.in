@@ -105,10 +105,16 @@
   }
 
   function setMessage(message, isError = false) {
+    const wrapper = document.createElement("div");
+    wrapper.className = "theme-elevate";
+    wrapper.style.padding = "1.2rem";
+    wrapper.style.margin = "0.5rem";
+
     const paragraph = document.createElement("p");
     paragraph.textContent = message;
     if (isError) paragraph.setAttribute("role", "alert");
-    pageContent.replaceChildren(paragraph);
+    wrapper.appendChild(paragraph);
+    pageContent.replaceChildren(wrapper);
   }
 
   function updateNavigation(activeIndex) {
@@ -263,7 +269,7 @@
 
       const parsedDocument = new DOMParser().parseFromString(html, "text/html");
       html = sanitizeMarkup(parsedDocument, responseUrl);
-      pageContent.innerHTML = "<div style=\"padding: 1.2rem;margin: 0.5rem;\">" + html + "</div>";
+      pageContent.innerHTML = "<div style=\"padding: 1.2rem;margin: 0.5rem;\" class=\"theme-elevate\">" + html + "</div>";
       await runPageScripts(responseUrl);
       if (currentRequest === requestId) {
         pageContent.setAttribute("aria-busy", "false");
