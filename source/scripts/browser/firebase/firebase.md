@@ -7,7 +7,7 @@
 Load the deployed browser module in the page:
 
 ```html
-<script type="module" src="https://openlib.in/scripts/browser/firebase.min.js"></script>
+<script type="module" src="https://openlib.in/scripts/browser/firebase/firebase.min.js"></script>
 ```
 
 Then initialize it once before using Auth, Firestore, or Analytics:

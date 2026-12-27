@@ -1,6 +1,6 @@
 # OpenLib Crypto for Node.js
 
-The Node library is an ES module. Download `crypto.min.mjs` from `https://openlib.in/scripts/node/crypto.min.mjs`, then import it from your local file.
+The Node library is an ES module. Download `crypto.min.mjs` from `https://openlib.in/scripts/node/crypto/crypto.min.mjs`, then import it from your local file.
 
 ```js
 import {

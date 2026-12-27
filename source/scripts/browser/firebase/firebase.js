@@ -5,7 +5,7 @@ import { getAuth, GoogleAuthProvider, signInWithPopup, onAuthStateChanged, signO
 import { getAnalytics, logEvent } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-analytics.js";
 
 (function (global) {
-    const CRYPTO_SCRIPT_URL = "https://openlib.in/scripts/browser/crypto.min.js";
+    const CRYPTO_SCRIPT_URL = "https://openlib.in/scripts/browser/crypto/crypto.min.js";
 
     /**
      * Event types for user authentication

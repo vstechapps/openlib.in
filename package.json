@@ -4,7 +4,7 @@
   "private": true,
   "scripts": {
     "start": "ng serve",
-    "build": "ng build && node build/move-files.js && node build/build-scripts.mjs && node build/build-themes.mjs",
+    "build": "ng build && node build/move-files.js && node build/build-source.mjs",
     "deploy": "node build/deploy-test.js"
   },
   "dependencies": {

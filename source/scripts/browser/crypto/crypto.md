@@ -7,7 +7,7 @@
 Load the browser script before calling the API:
 
 ```html
-<script src="https://openlib.in/scripts/browser/crypto.min.js"></script>
+<script src="https://openlib.in/scripts/browser/crypto/crypto.min.js"></script>
 ```
 
 ## TypeScript declarations

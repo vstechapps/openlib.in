@@ -62,11 +62,15 @@
     });
 
     menu.addEventListener("click", (event) => {
-      const button = event.target.closest("button[data-view-index]");
+      const button = event.target.closest?.("button[data-view-index]");
       if (!button || !menu.contains(button)) return;
       selectView(Number(button.dataset.viewIndex)).catch((error) => {
         console.error("Failed to load documentation view:", error);
       });
+    });
+
+    pageContent.addEventListener("submit", (event) => {
+      event.preventDefault();
     });
 
     views = [];
@@ -137,6 +141,10 @@
           return;
         }
         if (!urlAttributes.has(name)) return;
+
+        if (name === "href" && attribute.value.trim().startsWith("#")) {
+          return;
+        }
 
         try {
           const url = new URL(attribute.value, baseUrl);

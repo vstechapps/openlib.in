@@ -1,0 +1,10 @@
+<link rel="stylesheet" href="https://openlib.in/themes/elevate/elevate.min.css">
+<div id="docs"></div>
+<script src="https://openlib.in/views/docsview/docsview.min.js"></script>
+<script>
+  DocsView.init("#docs");
+  DocsView.load([
+    { name: "Overview", url: "https://example.com/overview.html" },
+    { name: "Typography", url: "https://example.com/typography.html" }
+  ]).catch(console.error);
+</script>

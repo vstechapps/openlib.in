@@ -1,4 +1,4 @@
-import { readFile, readdir, mkdir } from 'node:fs/promises';
+import { copyFile, readFile, readdir, mkdir } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { build } from 'esbuild';
@@ -9,7 +9,7 @@ const buildTargets = [
   {
     source: path.join(projectRoot, 'source', 'scripts', 'browser'),
     output: path.join(projectRoot, 'docs', 'scripts', 'browser'),
-    entryNames: '[name].min',
+    entryNames: '[name]/[name].min',
     extensions: ['.js', '.mjs', '.cjs'],
     platform: 'browser',
     format: 'esm',
@@ -19,7 +19,7 @@ const buildTargets = [
   {
     source: path.join(projectRoot, 'source', 'views'),
     output: path.join(projectRoot, 'docs', 'views'),
-    entryNames: '[name].min',
+    entryNames: '[name]/[name].min',
     extensions: ['.js', '.mjs', '.cjs'],
     platform: 'browser',
     format: 'iife',
@@ -33,13 +33,15 @@ const buildTargets = [
     extensions: ['.css'],
     platform: 'browser',
     format: 'esm',
+    unminifiedEntryNames: '[name]/[name]',
     outExtension: { '.css': '.css' },
     external: [],
+    banner: { css: '/* Elevate Theme | https://vstechapps.github.io/elevate */' },
   },
   {
     source: path.join(projectRoot, 'source', 'scripts', 'node'),
     output: path.join(projectRoot, 'docs', 'scripts', 'node'),
-    entryNames: '[name].min',
+    entryNames: '[name]/[name].min',
     extensions: ['.js', '.mjs', '.cjs'],
     platform: 'node',
     format: 'esm',
@@ -146,8 +148,10 @@ async function buildSourceBundle(target, sourceBundle) {
   const inputExtension = path.extname(sourcePaths[0]);
   const outputExtension = target.outExtension[inputExtension] || inputExtension;
   const outputName = sourceBundle.target || `${sourceBundle.name}.min${outputExtension}`;
-  const output = path.join(target.output, outputName);
+  const outputDirectory = path.join(target.output, sourceBundle.name);
+  const output = path.join(outputDirectory, outputName);
 
+  await mkdir(outputDirectory, { recursive: true });
   await build({
     stdin: {
       contents,
@@ -176,7 +180,7 @@ async function buildTarget(target) {
 
   await mkdir(target.output, { recursive: true });
   if (Object.keys(entryPoints).length > 0) {
-    await build({
+    const options = {
       entryPoints,
       outdir: target.output,
       entryNames: target.entryNames,
@@ -186,7 +190,16 @@ async function buildTarget(target) {
       platform: target.platform,
       format: target.format,
       external: target.external,
-    });
+      banner: target.banner,
+    };
+    await build(options);
+    if (target.unminifiedEntryNames) {
+      await build({
+        ...options,
+        entryNames: target.unminifiedEntryNames,
+        minify: false,
+      });
+    }
 
     console.log(`Built ${Object.keys(entryPoints).length} entr${Object.keys(entryPoints).length === 1 ? 'y' : 'ies'} in ${target.output}`);
   }
@@ -196,13 +209,34 @@ async function buildTarget(target) {
   }
 }
 
+async function copyDocumentationFiles(sourceRoot, outputRoot) {
+  const entries = await readdir(sourceRoot, { withFileTypes: true });
+
+  for (const entry of entries) {
+    const sourcePath = path.join(sourceRoot, entry.name);
+    const outputPath = path.join(outputRoot, entry.name);
+
+    if (entry.isDirectory()) {
+      await copyDocumentationFiles(sourcePath, outputPath);
+    } else if (entry.isFile() && ['.html', '.md'].includes(path.extname(entry.name).toLowerCase())) {
+      await mkdir(path.dirname(outputPath), { recursive: true });
+      await copyFile(sourcePath, outputPath);
+      console.log(`Copied ${path.relative(projectRoot, sourcePath)} to ${path.relative(projectRoot, outputPath)}`);
+    }
+  }
+}
+
 async function main() {
   for (const target of buildTargets) {
     await buildTarget(target);
   }
+  await copyDocumentationFiles(
+    path.join(projectRoot, 'source'),
+    path.join(projectRoot, 'docs')
+  );
 }
 
 main().catch((error) => {
-  console.error('Failed to build runtime libraries:', error);
+  console.error('Failed to build source artifacts:', error);
   process.exitCode = 1;
 });

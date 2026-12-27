@@ -5,7 +5,7 @@
 ```html
 <link rel="stylesheet" href="https://openlib.in/themes/elevate/elevate.min.css">
 <div id="docs"></div>
-<script src="https://openlib.in/views/docsview.min.js"></script>
+<script src="https://openlib.in/views/docsview/docsview.min.js"></script>
 <script>
   DocsView.init("#docs");
   DocsView.load([
