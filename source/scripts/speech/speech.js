@@ -2,6 +2,7 @@
   let recognition = null;
 
   const SPEECH_EVENT = "SPEECH";
+  const EVENT_START = "START";
   const EVENT_INPUT = "INPUT";
   const EVENT_END = "END";
   const EVENT_ERROR = "ERROR";
@@ -67,6 +68,10 @@
   function start() {
     try {
       getRecognition().start();
+      global.postMessage(
+        { type: SPEECH_EVENT, timestamp: Date.now(), data: { action: EVENT_START } },
+        global.location.origin
+      );
     } catch (error) {
       console.error("Speech start failed:", error);
       throw error;
@@ -87,6 +92,7 @@
     start,
     stop,
     SPEECH_EVENT,
+    EVENT_START,
     EVENT_INPUT,
     EVENT_END,
     EVENT_ERROR,
