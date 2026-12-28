@@ -30,15 +30,19 @@ document.querySelector("#stop-speech").addEventListener("click", () => {
 
 ### Listen for recognized speech
 
-`SpeechEnd` is posted when audio capture ends. `SpeechInput` is posted when a final transcript is received; recognition may deliver it after `SpeechEnd`:
+Use the exported constants to match speech events and actions. `END` is posted when audio capture ends; a final `INPUT` transcript may arrive afterward:
 
 ```js
 window.addEventListener("message", (event) => {
-  if (event.data?.type === "SpeechEnd") {
+  if (event.data?.type !== Speech.SPEECH_EVENT) return;
+
+  if (event.data.data.action === Speech.EVENT_END) {
     console.log("Audio capture ended");
-  } else if (event.data?.type === "SpeechInput") {
+  } else if (event.data.data.action === Speech.EVENT_INPUT) {
     const text = event.data.data.text;
     console.log("Recognized speech:", text);
+  } else if (event.data.data.action === Speech.EVENT_ERROR) {
+    console.error("Speech recognition error:", event.data.data.text);
   }
 });
 ```
@@ -63,26 +67,35 @@ document.querySelector("#stop-speech").addEventListener("click", Speech.stop);
 | `init` | `() => boolean` | Initialize native speech recognition. Returns `false` and logs an error if the API is unavailable or initialization fails. |
 | `start` | `() => void` | Start listening. Call from a user action where browser permission policies require it. Throws if not initialized or the native API rejects the operation. |
 | `stop` | `() => void` | Stop listening and allow the browser to return captured speech. Throws if not initialized or the native API rejects the operation. |
-| `SpeechEnd` | `{ type: "SpeechEnd", timestamp: number }` | `window` message posted when the native `audioend` event fires and audio capture ends. |
-| `SpeechInput` | `{ type: "SpeechInput", timestamp: number, data: { text: string } }` | `window` message posted when a non-empty final transcript is recognized. |
+| `SPEECH_EVENT` | `"SPEECH"` | Message `type` used for all events emitted by this wrapper. |
+| `EVENT_INPUT` | `"INPUT"` | `data.action` for a non-empty final transcript; the text is in `data.text`. |
+| `EVENT_END` | `"END"` | `data.action` when the native `audioend` event fires. |
+| `EVENT_ERROR` | `"ERROR"` | `data.action` when the native recognition API reports an error; the error code is in `data.text`. |
+
+Messages have this shape: `{ type: Speech.SPEECH_EVENT, timestamp, data: { action, text? } }`. The `text` field is present for `INPUT` and `ERROR` actions.
 
 ## TypeScript Interfaces
 
 ```ts
-export interface SpeechEndMessage {
-  type: "SpeechEnd";
-  timestamp: number;
-}
+export type SpeechAction =
+  | "INPUT"
+  | "END"
+  | "ERROR";
 
-export interface SpeechInputMessage {
-  type: "SpeechInput";
+export interface SpeechMessage {
+  type: "SPEECH";
   timestamp: number;
   data: {
-    text: string;
+    action: SpeechAction;
+    text?: string;
   };
 }
 
 export interface SpeechApi {
+  readonly SPEECH_EVENT: "SPEECH";
+  readonly EVENT_INPUT: "INPUT";
+  readonly EVENT_END: "END";
+  readonly EVENT_ERROR: "ERROR";
   init(): boolean;
   start(): void;
   stop(): void;

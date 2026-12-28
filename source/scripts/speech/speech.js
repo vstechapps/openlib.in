@@ -82,5 +82,13 @@
     }
   }
 
-  global.Speech = Object.assign(global.Speech || {}, { init, start, stop });
+  global.Speech = Object.assign(global.Speech || {}, {
+    init,
+    start,
+    stop,
+    SPEECH_EVENT,
+    EVENT_INPUT,
+    EVENT_END,
+    EVENT_ERROR,
+  });
 })(window);
