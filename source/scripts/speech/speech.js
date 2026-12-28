@@ -43,7 +43,7 @@
           );
         console.error("Speech recognition error:", event.error);
       };
-      recognition.addEventListener("audioend", () => {
+      recognition.addEventListener("speechend", () => {
         console.log("Audio capturing ended");
           global.postMessage(
             { type: SPEECH_EVENT, timestamp: Date.now(), data: { action: EVENT_END } },
