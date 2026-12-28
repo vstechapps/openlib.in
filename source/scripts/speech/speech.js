@@ -27,7 +27,6 @@
             text += result[0].transcript;
           }
         }
-
         text = text.trim();
         if (text) {
           global.postMessage(
@@ -38,7 +37,7 @@
       };
       recognition.onerror = (event) => {
           global.postMessage(
-            { type: SPEECH_EVENT, timestamp: Date.now(), data: { action: EVENT_ERROR } },
+            { type: SPEECH_EVENT, timestamp: Date.now(), data: { action: EVENT_ERROR, text: event.error } },
             global.location.origin
           );
         console.error("Speech recognition error:", event.error);
