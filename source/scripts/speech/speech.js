@@ -1,6 +1,12 @@
 (function (global) {
   let recognition = null;
 
+  const SPEECH_EVENT = "SPEECH";
+  const EVENT_INPUT = "INPUT";
+  const EVENT_END = "END";
+  const EVENT_ERROR = "ERROR";
+
+
   function init() {
     const SpeechRecognition = global.SpeechRecognition || global.webkitSpeechRecognition;
     if (typeof SpeechRecognition !== "function") {
@@ -25,20 +31,24 @@
         text = text.trim();
         if (text) {
           global.postMessage(
-            { type: "SpeechInput",timestamp: Date.now(), data: { text } },
+            { type: SPEECH_EVENT, timestamp: Date.now(), data: { action: EVENT_INPUT, text } },
             global.location.origin
           );
         }
       };
       recognition.onerror = (event) => {
+          global.postMessage(
+            { type: SPEECH_EVENT, timestamp: Date.now(), data: { action: EVENT_ERROR } },
+            global.location.origin
+          );
         console.error("Speech recognition error:", event.error);
       };
       recognition.addEventListener("audioend", () => {
         console.log("Audio capturing ended");
-        global.postMessage(
-          { type: "SpeechEnd", timestamp: Date.now() },
-          global.location.origin
-        );
+          global.postMessage(
+            { type: SPEECH_EVENT, timestamp: Date.now(), data: { action: EVENT_END } },
+            global.location.origin
+          );
       });
       return true;
     } catch (error) {
