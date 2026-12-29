@@ -20,6 +20,12 @@ if (!Voice.init()) {
 Voice.speak("Hello. This text will be spoken aloud.");
 ```
 
+By default, Voice prefers a female-sounding English voice when the browser provides one. Pass a language prefix as the second argument to select a preferred voice for another language:
+
+```js
+Voice.speak("Hola. Este texto se leerá en voz alta.", "es");
+```
+
 ## Examples
 
 ### Speak text from a text field
@@ -65,7 +71,7 @@ window.addEventListener("message", (event) => {
 | Method / Event | Signature / Shape | Use |
 |---|---|---|
 | `init` | `() => boolean` | Initialize browser speech synthesis. Returns `false` and logs an error if the API is unavailable. |
-| `speak` | `(text: string) => void` | Queue text for speech. Throws for empty or non-string input, or if not initialized. |
+| `speak` | `(text: string, langPrefix?: string) => void` | Queue text for speech, preferring a voice whose name matches a female-voice hint and requested language (defaults to `"en"`). Falls back to another hinted voice, then a voice matching the language, then the first browser voice. If no voices are listed yet, leaves the utterance voice unset so the browser chooses. Sets the utterance language to the requested prefix. Throws for empty or non-string input, or if not initialized. |
 | `stop` | `() => void` | Cancel the current utterance and clear queued utterances. |
 | `VOICE_EVENT` | `"VOICE"` | Message `type` used for all events emitted by this wrapper. |
 | `EVENT_START` | `"START"` | `data.action` when an utterance begins speaking. |
@@ -94,7 +100,7 @@ export interface VoiceApi {
   readonly EVENT_END: "END";
   readonly EVENT_ERROR: "ERROR";
   init(): boolean;
-  speak(text: string): void;
+  speak(text: string, langPrefix?: string): void;
   stop(): void;
 }
 
@@ -108,5 +114,8 @@ declare global {
 ## Prerequisites / Notes
 
 - Speech synthesis is widely available in modern browsers, but the available voices and their behavior depend on the browser and operating system.
+- Voice selection uses names reported by the browser; it is a best-effort heuristic because the Web Speech API does not expose a standard voice-gender property. Device voice names can differ across desktop, Android, and iOS.
+- The name hints include common iOS voices, but an iOS device may expose different names or no voices initially; in those cases the browser selects its default voice.
+- Some browsers populate `getVoices()` asynchronously; if no voice is available yet, the utterance uses the browser default.
 - Browsers may require speech playback to be started by a user gesture.
 - `stop()` cancels the active utterance and all queued utterances; it does not emit an `END` event for canceled speech.

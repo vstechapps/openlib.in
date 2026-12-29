@@ -36,7 +36,38 @@
     return synthesis;
   }
 
-  function speak(text) {
+  function getFemaleVoice(langPrefix = "en") {
+    const voices = getSynthesis().getVoices();
+    const hints = [
+      "female", "woman", "zira", "samantha", "victoria", "aria", "ava",
+      "allison", "zoe", "nicky", "siri", "google uk english female",
+      "veena", "priya", "karen", "moira", "tessa", "amelie", "anna",
+      "helena", "lucia", "maria", "sara", "satu", "yuna", "kyoko",
+      "lekha", "heera", "susan", "hazel",
+    ];
+    const languagePrefix = typeof langPrefix === "string"
+      ? langPrefix.trim().toLowerCase()
+      : "";
+    const availableVoices = voices.filter(
+      (voice) => voice && typeof voice.name === "string" && typeof voice.lang === "string"
+    );
+    const matchesHint = (voice) => {
+      const name = voice.name.toLowerCase();
+      return hints.some((hint) => name.includes(hint));
+    };
+    const matchesLanguage = (voice) =>
+      !languagePrefix || voice.lang.toLowerCase().startsWith(languagePrefix);
+
+    return availableVoices.find(
+      (voice) => matchesLanguage(voice) && matchesHint(voice)
+    ) ||
+      availableVoices.find(matchesHint) ||
+      availableVoices.find(matchesLanguage) ||
+      availableVoices[0] ||
+      null;
+  }
+
+  function speak(text, langPrefix = "en") {
     if (typeof text !== "string" || !text.trim()) {
       throw new TypeError("Voice.speak expects non-empty text.");
     }
@@ -44,6 +75,11 @@
     try {
       const currentSynthesis = getSynthesis();
       const utterance = new Utterance(text);
+      const voice = getFemaleVoice(langPrefix);
+      if (voice) utterance.voice = voice;
+      if (typeof langPrefix === "string" && langPrefix.trim()) {
+        utterance.lang = langPrefix.trim();
+      }
       utterance.onstart = () => postEvent(EVENT_START);
       utterance.onend = () => postEvent(EVENT_END);
       utterance.onerror = (event) => {
