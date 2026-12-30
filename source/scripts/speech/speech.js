@@ -43,14 +43,14 @@
           );
         console.error("Speech recognition error:", event.error);
       };
-      recognition.addEventListener("audiostart", () => {
+      recognition.addEventListener("start", () => {
         console.log("Audio capturing started");
           global.postMessage(
             { type: SPEECH_EVENT, timestamp: Date.now(), data: { action: EVENT_START } },
             global.location.origin
           );
       });
-      recognition.addEventListener("audioend", () => {
+      recognition.addEventListener("end", () => {
         console.log("Audio capturing ended");
           global.postMessage(
             { type: SPEECH_EVENT, timestamp: Date.now(), data: { action: EVENT_END } },
