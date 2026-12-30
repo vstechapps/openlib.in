@@ -43,6 +43,13 @@
           );
         console.error("Speech recognition error:", event.error);
       };
+      recognition.addEventListener("audiostart", () => {
+        console.log("Audio capturing started");
+          global.postMessage(
+            { type: SPEECH_EVENT, timestamp: Date.now(), data: { action: EVENT_START } },
+            global.location.origin
+          );
+      });
       recognition.addEventListener("audioend", () => {
         console.log("Audio capturing ended");
           global.postMessage(
@@ -68,10 +75,6 @@
   function start() {
     try {
       getRecognition().start();
-      global.postMessage(
-        { type: SPEECH_EVENT, timestamp: Date.now(), data: { action: EVENT_START } },
-        global.location.origin
-      );
     } catch (error) {
       console.error("Speech start failed:", error);
       throw error;
