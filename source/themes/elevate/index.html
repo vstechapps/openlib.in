@@ -6,6 +6,13 @@
   <title>Elevate</title>
   <link rel="stylesheet" href="https://openlib.in/themes/elevate/elevate.min.css">
   <script src="https://openlib.in/scripts/docsview/docsview.min.js"></script>
+  <style>
+  .icon-definitions{display:none}
+  .brand-mark { display: grid; margin-right:20px; width: 34px; height: 34px; place-items: center; color: white; background: linear-gradient(145deg, #3da9ff, #635eea); border-radius: 10px; box-shadow: 0 5px 18px rgb(54 139 246 / 24%); }
+  .brand-mark svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+  .breadcrumb.text-subtitle{font-size: 2rem;}
+  .theme-elevate > * {margin: 20px 0px;}
+</style>
 </head>
 <body>
    <header class="header">
@@ -14,7 +21,7 @@
       OpenLib <span style="color: var(--text-accent); margin-left: 0.25rem;">Elevate</span>
     </div>
   </header>
-  <main id="elevate-docs" style="margin-top:var(--header-height); --sidenav-width: 320px;"></main>
+  <main id="elevate-docs" class="stack-lg" style="margin-top:var(--header-height);"></main>
   <script>
     DocsView.init("#elevate-docs");
     DocsView.load([
