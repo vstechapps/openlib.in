@@ -14,6 +14,7 @@
 </svg>
 <style>
   .icon-definitions{display:none}
+  .brand{ cursor:pointer;}
   .brand-mark { display: grid; margin-right:20px; width: 34px; height: 34px; place-items: center; color: white; background: linear-gradient(145deg, #3da9ff, #635eea); border-radius: 10px; box-shadow: 0 5px 18px rgb(54 139 246 / 24%); }
   .brand-mark svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
   .breadcrumb.text-subtitle{font-size: 2rem;}
@@ -21,7 +22,7 @@
 </head>
 <body>
   <header class="header">
-    <div class="brand">
+    <div class="brand" onclick="window.location.href='https://openlib.in/'">
       <span class="brand-mark"><svg><use href="#i-mark"></use></svg></span>
       OpenLib <span style="color: var(--text-accent); margin-left: 0.25rem;"></span>
     </div>
