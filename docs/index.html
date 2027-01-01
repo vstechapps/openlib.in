@@ -28,19 +28,15 @@
   <div style="margin-top:var(--header-height)" id="cards"></div>
 </body>
 <script>
-  CardView.init("#cards");
-  CardView.load([
+  DocsView.init("#cards");
+  DocsView.load([
     {
-      title: "Scripts",
-      actions: [{ name: "Open", url: "https://openlib.in/scripts/" }]
+      name: "Scripts",
+      url: "https://openlib.in/scripts/index.html"
     },
     {
-      title: "Themes",
-      actions: [{ name: "Open", url: "https://openlib.in/themes/" }]
-    },
-    {
-      title: "Apps",
-      actions: [{ name: "Open", url: "https://openlib.in/apps/" }]
+      name: "Themes",
+      url: "https://openlib.in/themes/index.html"
     }
   ]);
 </script>
