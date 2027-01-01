@@ -65,10 +65,13 @@
     menu.addEventListener("click", (event) => {
       const button = event.target.closest?.("button[data-view-index]");
       if (!button || !menu.contains(button)) return;
-      selectView(Number(button.dataset.viewIndex)).catch((error) => {
+      selectView(Number(button.dataset.viewIndex), true).catch((error) => {
         console.error("Failed to load documentation view:", error);
       });
     });
+
+    global.removeEventListener("popstate", handlePopState);
+    global.addEventListener("popstate", handlePopState);
 
     pageContent.addEventListener("submit", (event) => {
       event.preventDefault();
@@ -81,14 +84,22 @@
 
   function validateViews(input) {
     if (!Array.isArray(input)) {
-      throw new TypeError("DocsView.load expects an array of { name, url } views.");
+      throw new TypeError("DocsView.load expects an array of { id, name, url } views.");
     }
 
+    const ids = new Set();
     return input.map((view, index) => {
-      if (!view || typeof view.name !== "string" || !view.name.trim() ||
+      if (!view || typeof view.id !== "string" || !view.id.trim() ||
+          typeof view.name !== "string" || !view.name.trim() ||
           typeof view.url !== "string" || !view.url.trim()) {
-        throw new TypeError(`View at index ${index} must have a non-empty name and url.`);
+        throw new TypeError(`View at index ${index} must have a non-empty id, name, and url.`);
       }
+
+      const id = view.id.trim();
+      if (ids.has(id)) {
+        throw new TypeError(`View id "${id}" is duplicated.`);
+      }
+      ids.add(id);
 
       let url;
       try {
@@ -100,7 +111,7 @@
         throw new TypeError(`View "${view.name}" must use an HTTP or HTTPS URL.`);
       }
 
-      return { name: view.name.trim(), url: url.href };
+      return { id, name: view.name.trim(), url: url.href };
     });
   }
 
@@ -230,7 +241,20 @@
     }
   }
 
-  async function selectView(index) {
+  function getViewIndexFromLocation() {
+    const id = new URL(global.location.href).searchParams.get("id");
+    const index = views.findIndex((view) => view.id === id);
+    return index === -1 ? 0 : index;
+  }
+
+  function handlePopState() {
+    if (views.length === 0) return;
+    selectView(getViewIndexFromLocation()).catch((error) => {
+      console.error("Failed to load documentation view:", error);
+    });
+  }
+
+  async function selectView(index, updateLocation = false) {
     if (!container) {
       throw new Error("Call DocsView.init(containerSelector) before selecting a view.");
     }
@@ -239,6 +263,12 @@
     }
 
     const view = views[index];
+    if (updateLocation && new URL(global.location.href).searchParams.get("id") !== view.id) {
+      const url = new URL(global.location.href);
+      url.searchParams.set("id", view.id);
+      global.history.pushState({ docsViewId: view.id }, "", url);
+    }
+
     const currentRequest = ++requestId;
     updateNavigation(index);
     pageContent.setAttribute("aria-busy", "true");
@@ -311,7 +341,7 @@
       return;
     }
 
-    await selectView(0);
+    await selectView(getViewIndexFromLocation());
   }
 
   const api = { init, load };

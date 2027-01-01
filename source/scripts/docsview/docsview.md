@@ -12,15 +12,17 @@
 
 ## Usage
 
-Initialize DocsView with a container selector and provide an array of named page URLs:
+Initialize DocsView with a container selector and provide an array of pages with unique IDs, names, and URLs:
 
 ```js
 DocsView.init("#docs");
 DocsView.load([
-  { name: "Overview", url: "https://example.com/overview.html" },
-  { name: "Typography", url: "https://example.com/typography.md" }
+  { id: "overview", name: "Overview", url: "https://example.com/overview.html" },
+  { id: "typography", name: "Typography", url: "https://example.com/typography.md" }
 ]).catch(console.error);
 ```
+
+Open the host page with `?id=typography` to load and highlight that page. Selecting a page in the sidebar updates the `id` query parameter; browser back and forward restore the corresponding selection.
 
 ## Examples
 
@@ -28,8 +30,8 @@ DocsView.load([
 
 ```js
 const pages = [
-  { name: "Guide", url: "https://example.com/guide.md" },
-  { name: "API", url: "https://example.com/api.html" }
+  { id: "guide", name: "Guide", url: "https://example.com/guide.md" },
+  { id: "api", name: "API", url: "https://example.com/api.html" }
 ];
 
 await DocsView.load(pages);
@@ -39,8 +41,8 @@ await DocsView.load(pages);
 
 ```js
 await DocsView.load([
-  { name: "Getting Started", url: "https://example.com/getting-started.md" },
-  { name: "Reference", url: "https://example.com/reference.html" }
+  { id: "getting-started", name: "Getting Started", url: "https://example.com/getting-started.md" },
+  { id: "reference", name: "Reference", url: "https://example.com/reference.html" }
 ]);
 ```
 
@@ -51,12 +53,13 @@ await DocsView.load([
 | `init` | `(selector: string) => DocsViewApi` | Create the sidebar and content area inside the selected element. |
 | `load` | `(views: DocsViewPage[]) => Promise<void>` | Replace the navigation and load the first page. |
 
-Each page has a `name` shown in the navigation and a `url` to fetch. URLs ending in `.html` are displayed as HTML; URLs ending in `.md` are rendered with `MDX.renderPreview`.
+Each page has a unique `id` used for deep links, a `name` shown in the navigation, and a `url` to fetch. The host page's `id` query parameter selects the matching entry. URLs ending in `.html` are displayed as HTML; URLs ending in `.md` are rendered with `MDX.renderPreview`.
 
 ## TypeScript Interfaces
 
 ```ts
 export interface DocsViewPage {
+  id: string;
   name: string;
   url: string;
 }
