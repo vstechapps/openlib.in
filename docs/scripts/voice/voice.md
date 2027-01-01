@@ -71,7 +71,7 @@ window.addEventListener("message", (event) => {
 | Method / Event | Signature / Shape | Use |
 |---|---|---|
 | `init` | `() => boolean` | Initialize browser speech synthesis. Returns `false` and logs an error if the API is unavailable. |
-| `speak` | `(text: string, langPrefix?: string) => void` | Queue text for speech, preferring a voice whose name matches a female-voice hint and requested language (defaults to `"en"`). Falls back to another hinted voice, then a voice matching the language, then the first browser voice. If no voices are listed yet, leaves the utterance voice unset so the browser chooses. Sets the utterance language to the requested prefix. Throws for empty or non-string input, or if not initialized. |
+| `speak` | `(text: string, langPrefix?: string) => void` | Queue text for speech, preferring a voice whose name matches a female-voice hint and requested language (defaults to `"en"`). Falls back to another voice matching the requested language, then another hinted voice, then the first browser voice. If no voices are listed yet, leaves the utterance voice unset so the browser chooses. Sets the utterance language to the requested prefix. Throws for empty or non-string input, or if not initialized. |
 | `stop` | `() => void` | Cancel the current utterance and clear queued utterances. |
 | `VOICE_EVENT` | `"VOICE"` | Message `type` used for all events emitted by this wrapper. |
 | `EVENT_START` | `"START"` | `data.action` when an utterance begins speaking. |

@@ -61,8 +61,8 @@
     return availableVoices.find(
       (voice) => matchesLanguage(voice) && matchesHint(voice)
     ) ||
-      availableVoices.find(matchesHint) ||
       availableVoices.find(matchesLanguage) ||
+      availableVoices.find(matchesHint) ||
       availableVoices[0] ||
       null;
   }
