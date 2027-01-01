@@ -8,7 +8,13 @@
   <script src="https://openlib.in/scripts/docsview/docsview.min.js"></script>
 </head>
 <body>
-  <main id="elevate-docs" style="--header-height: 0px; --sidenav-width: 320px;"></main>
+   <header class="header">
+    <div class="brand">
+      <span class="brand-mark"><svg><use href="#i-mark"></use></svg></span>
+      OpenLib <span style="color: var(--text-accent); margin-left: 0.25rem;">Elevate</span>
+    </div>
+  </header>
+  <main id="elevate-docs" style="margin-top:var(--header-height); --sidenav-width: 320px;"></main>
   <script>
     DocsView.init("#elevate-docs");
     DocsView.load([
