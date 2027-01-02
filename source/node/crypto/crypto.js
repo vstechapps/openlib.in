@@ -1,10 +1,10 @@
 import { webcrypto } from 'node:crypto';
 
 const DEFAULT_SECRET = 'elevate';
-let activeSecret = DEFAULT_SECRET;
 
 const encoder = new TextEncoder();
 const decoder = new TextDecoder();
+let activeSecret;
 
 function encodeText(value) {
   return encoder.encode(value);
@@ -22,6 +22,8 @@ function toBase64(buffer) {
 function fromBase64(value) {
   return Uint8Array.from(Buffer.from(value, 'base64'));
 }
+
+activeSecret = toBase64(encodeText(DEFAULT_SECRET));
 
 async function deriveKey(secret) {
   const keyMaterial = await webcrypto.subtle.importKey(
@@ -47,7 +49,11 @@ async function deriveKey(secret) {
 }
 
 function normalizeSecret(secret) {
-  return secret || activeSecret || DEFAULT_SECRET;
+  if (secret) {
+    return secret;
+  }
+
+  return activeSecret ? decodeText(fromBase64(activeSecret)) : DEFAULT_SECRET;
 }
 
 function parseDecryptedValue(value) {
@@ -63,11 +69,12 @@ function parseDecryptedValue(value) {
 }
 
 export function init(customSecret = DEFAULT_SECRET) {
-  activeSecret = customSecret || DEFAULT_SECRET;
-  return activeSecret;
+  const secret = customSecret || DEFAULT_SECRET;
+  activeSecret = toBase64(encodeText(secret));
+  return secret;
 }
 
-export async function encrypt(value, customSecret = activeSecret) {
+export async function encrypt(value, customSecret) {
   const payload = typeof value === 'string' ? value : JSON.stringify(value);
   const key = await deriveKey(normalizeSecret(customSecret));
   const iv = webcrypto.getRandomValues(new Uint8Array(12));
@@ -83,7 +90,7 @@ export async function encrypt(value, customSecret = activeSecret) {
   return `${toBase64(iv)}.${toBase64(new Uint8Array(ciphertext))}`;
 }
 
-export async function decrypt(value, customSecret = activeSecret) {
+export async function decrypt(value, customSecret) {
   if (typeof value !== 'string' || !value.includes('.')) {
     throw new Error('Invalid encrypted payload.');
   }
@@ -123,13 +130,13 @@ async function transformJsonValue(value, customSecret, mode) {
   return mode === 'encrypt' ? encrypt(value, customSecret) : decrypt(value, customSecret);
 }
 
-export async function encjson(json, customSecret = activeSecret) {
+export async function encjson(json, customSecret) {
   const parsed = typeof json === 'string' ? JSON.parse(json) : json;
   const encrypted = await transformJsonValue(parsed, normalizeSecret(customSecret), 'encrypt');
   return encrypted;
 }
 
-export async function decjson(json, customSecret = activeSecret) {
+export async function decjson(json, customSecret) {
   const parsed = typeof json === 'string' ? JSON.parse(json) : json;
   return transformJsonValue(parsed, normalizeSecret(customSecret), 'decrypt');
 }

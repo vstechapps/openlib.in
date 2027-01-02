@@ -90,4 +90,5 @@ export interface OpenLibCrypto {
 
 - Run on a Node.js version that supports Web Crypto through `node:crypto`.
 - Async operations reject for invalid payloads, invalid JSON input, or a wrong secret.
+- `init()` stores the default secret as Base64 internally and decodes it when used. Base64 is encoding, not encryption or secret protection.
 - The built-in default is embedded in the library and is not suitable for sensitive data. Supply secrets through a secure environment or configuration mechanism; do not hard-code them or treat encryption as access control.

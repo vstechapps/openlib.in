@@ -1,6 +1,6 @@
 (function (global) {
 const DEFAULT_SECRET = 'elevate';
-let activeSecret = DEFAULT_SECRET;
+let activeSecret = toBase64(encodeText(DEFAULT_SECRET));
 
 function encodeText(value) {
   return new TextEncoder().encode(value);
@@ -57,7 +57,11 @@ async function deriveKey(secret) {
 }
 
 function normalizeSecret(secret) {
-  return secret || activeSecret || DEFAULT_SECRET;
+  if (secret) {
+    return secret;
+  }
+
+  return activeSecret ? decodeText(fromBase64(activeSecret)) : DEFAULT_SECRET;
 }
 
 function parseDecryptedValue(value) {
@@ -73,11 +77,12 @@ function parseDecryptedValue(value) {
 }
 
 function init(customSecret = DEFAULT_SECRET) {
-  activeSecret = customSecret || DEFAULT_SECRET;
-  return activeSecret;
+  const secret = customSecret || DEFAULT_SECRET;
+  activeSecret = toBase64(encodeText(secret));
+  return secret;
 }
 
-async function encrypt(value, customSecret = activeSecret) {
+async function encrypt(value, customSecret) {
   const payload = typeof value === 'string' ? value : JSON.stringify(value);
   const key = await deriveKey(normalizeSecret(customSecret));
   const iv = crypto.getRandomValues(new Uint8Array(12));
@@ -93,7 +98,7 @@ async function encrypt(value, customSecret = activeSecret) {
   return `${toBase64(iv)}.${toBase64(ciphertext)}`;
 }
 
-async function decrypt(value, customSecret = activeSecret) {
+async function decrypt(value, customSecret) {
   if (typeof value !== 'string' || !value.includes('.')) {
     throw new Error('Invalid encrypted payload.');
   }
@@ -133,13 +138,13 @@ async function transformJsonValue(value, customSecret, mode) {
   return mode === 'encrypt' ? encrypt(value, customSecret) : decrypt(value, customSecret);
 }
 
-async function encjson(json, customSecret = activeSecret) {
+async function encjson(json, customSecret) {
   const parsed = typeof json === 'string' ? JSON.parse(json) : json;
   const encrypted = await transformJsonValue(parsed, normalizeSecret(customSecret), 'encrypt');
   return encrypted;
 }
 
-async function decjson(json, customSecret = activeSecret) {
+async function decjson(json, customSecret) {
   const parsed = typeof json === 'string' ? JSON.parse(json) : json;
   return transformJsonValue(parsed, normalizeSecret(customSecret), 'decrypt');
 }

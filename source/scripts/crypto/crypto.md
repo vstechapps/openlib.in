@@ -88,4 +88,5 @@ declare global {
 
 - Requires browser Web Crypto APIs and a secure context such as HTTPS.
 - Async operations reject for invalid payloads, invalid JSON input, or a wrong secret.
+- `init()` stores the default secret as Base64 internally and decodes it when used. Base64 is encoding, not encryption or secret protection.
 - The built-in default is included in client-side code. Do not rely on it to protect sensitive data or replace server-side access control.
